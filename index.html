@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" href="/LOGO.png">
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' https: data:; connect-src 'self' https://commons.wikimedia.org;">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muralia: Inspiración Visual por Wikimedia Chile</title>
+    <meta name="description" content="Encuentra inspiración instantánea. Crea tableros de inspiración (moodboards) con millones de imágenes de alta calidad y de uso libre de Wikimedia Commons. Perfecto para creativos, diseñadores y soñadores.">
+    <meta name="keywords" content="inspiración, moodboard, tablero de inspiración, imágenes gratis, wikimedia commons, creatividad, diseño, arte, fotografía, visual">
+    <meta name="author" content="Wikimedia Chile">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.muralia.cl">
+    <meta property="og:title" content="Muralia: Inspiración Visual por Wikimedia Chile">
+    <meta property="og:description" content="Crea tableros de inspiración asombrosos con imágenes de uso libre.">
+    <meta property="og:image" content="https://placehold.co/1200x630/2a4b8d/ffffff?text=Muralia">
+    <meta property="og:url" content="https://www.muralia.cl">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2a4b8d;
+            --accent-color: #e67e22;
+            --background-color: #f8f9fa;
+            --text-color: #212529;
+            --text-color-light: #6c757d;
+            --card-background: #ffffff;
+            --border-color: #dee2e6;
+            --shadow-color: rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark-mode {
+            --primary-color: #5d8bde;
+            --accent-color: #f39c12;
+            --background-color: #121212;
+            --text-color: #e9ecef;
+            --text-color-light: #adb5bd;
+            --card-background: #1e1e1e;
+            --border-color: #495057;
+            --shadow-color: rgba(0, 0, 0, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { height: 100%; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        .container { width: 95%; max-width: 1600px; margin: 0 auto; }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            background-color: color-mix(in srgb, var(--background-color) 85%, transparent);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .header-content { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--text-color); }
+        .logo svg { height: 36px; width: 36px; transition: transform 0.3s ease; }
+        .logo:hover svg { transform: scale(1.1) rotate(10deg); }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; }
+        
+        .main-nav { display: flex; gap: 0.5rem; }
+        .nav-button {
+            background: none;
+            border: none;
+            color: var(--text-color-light);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-button i { font-size: 1rem; }
+        .nav-button:hover { color: var(--primary-color); background-color: color-mix(in srgb, var(--primary-color) 10%, transparent); }
+        .nav-button.active { color: white; background-color: var(--primary-color); }
+        
+        .header-actions { display: flex; align-items: center; gap: 1rem; }
+        .search-form { display: flex; align-items: center; background-color: var(--card-background); border: 1px solid var(--border-color); border-radius: 50px; padding: 0.25rem 0.25rem 0.25rem 1rem; transition: all 0.3s ease; }
+        .search-form:focus-within { border-color: var(--primary-color); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 20%, transparent); }
+        .search-form i { color: var(--text-color-light); }
+        #searchInput { border: none; background: transparent; color: var(--text-color); font-size: 0.9rem; outline: none; padding: 0.5rem; width: 200px; }
+        #settingsBtn { background: transparent; border: none; color: var(--text-color-light); font-size: 1.25rem; cursor: pointer; transition: color 0.3s ease; }
+        #settingsBtn:hover { color: var(--primary-color); }
+
+        main { flex-grow: 1; padding: 2.5rem 0; }
+        
+        #image-grid, #related-images-grid { column-count: 4; column-gap: 1.5rem; }
+        #related-images-grid { margin-top: 1rem; }
+        .grid-item { margin-bottom: 1.5rem; break-inside: avoid; position: relative; border-radius: 8px; box-shadow: 0 5px 15px var(--shadow-color); cursor: pointer; animation: fadeIn 0.5s ease-out forwards; opacity: 0; overflow: hidden; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .grid-item img { width: 100%; height: auto; display: block; transition: transform 0.4s ease; }
+        .grid-item:hover img { transform: scale(1.05); }
+        
+        .grid-item-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%); opacity: 0; transition: opacity 0.4s ease; display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem; }
+        .grid-item:hover .grid-item-overlay { opacity: 1; }
+        .grid-item-title { color: white; font-weight: 500; transform: translateY(10px); transition: transform 0.4s ease; }
+        .grid-item:hover .grid-item-title { transform: translateY(0); }
+        
+        #load-more-container { text-align: center; padding: 2rem 0; }
+        #loadMoreBtn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: none; /* Hidden by default */
+        }
+        #loadMoreBtn:hover { transform: translateY(-3px); box-shadow: 0 4px 15px color-mix(in srgb, var(--primary-color) 40%, transparent); }
+
+
+        .loader-container { display: none; text-align: center; padding: 4rem 0; }
+        .loader { width: 50px; height: 50px; border: 4px solid var(--border-color); border-top-color: var(--primary-color); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto; }
+        #message-container { text-align: center; font-size: 1.2rem; color: var(--text-color-light); padding: 4rem 0; display: none;}
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* About Section Improved */
+        #about-section { display: none; animation: fadeIn 0.5s; padding-bottom: 3rem; }
+        .about-hero { text-align: center; padding: 3rem 1rem; background-color: var(--card-background); border-radius: 12px; margin-bottom: 3rem; }
+        .about-hero h1 { font-size: 2.5rem; color: var(--primary-color); }
+        .about-hero p { font-size: 1.1rem; color: var(--text-color-light); max-width: 800px; margin: 1rem auto 0; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .feature-card { background-color: var(--card-background); padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 5px 15px var(--shadow-color); }
+        .feature-card .icon { font-size: 2rem; color: var(--accent-color); margin-bottom: 1rem; width: 60px; height: 60px; background: color-mix(in srgb, var(--accent-color) 15%, transparent); border-radius: 50%; display: inline-flex; justify-content: center; align-items: center; }
+        .feature-card h3 { margin-bottom: 0.5rem; font-size: 1.25rem; }
+        .feature-card p { color: var(--text-color-light); line-height: 1.7; font-size: 0.95rem; }
+
+        footer { background-color: var(--card-background); padding: 3rem 0; border-top: 1px solid var(--border-color); transition: background-color 0.3s ease, border-color 0.3s ease; flex-shrink: 0; }
+        .footer-container { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; }
+        .footer-logo { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 0.5rem; }
+        .footer-logo img { height: 30px; }
+        .footer-text { color: var(--text-color-light); font-size: 0.9rem; max-width: 600px; }
+        .footer-text a { color: var(--primary-color); text-decoration: none; font-weight: 500; }
+        .footer-text a:hover { text-decoration: underline; }
+
+        @media (max-width: 1200px) { #image-grid, #related-images-grid { column-count: 3; } }
+        @media (max-width: 992px) { #image-grid, #related-images-grid { column-count: 2; } .main-nav { display: none; } }
+        @media (max-width: 768px) { #image-grid, #related-images-grid { column-count: 1; } .logo-text { display: none; } #searchInput { width: 150px; } }
+        
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.7); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s 0.3s; backdrop-filter: blur(8px); }
+        .modal.active { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+        .modal-scroll-container { background-color: var(--card-background); width: 90%; max-width: 960px; max-height: 90vh; border-radius: 12px; overflow-y: auto; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4); transform: scale(0.95); transition: transform 0.3s ease, background-color 0.3s ease; }
+        .modal.active .modal-scroll-container { transform: scale(1); }
+        .modal-content { padding: 2.5rem; }
+        .modal-main-image-container { text-align: center; margin-bottom: 1.5rem; }
+        #modalImage { max-width: 100%; max-height: 70vh; border-radius: 8px; object-fit: contain; }
+        #modalTitle { font-size: 2.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+        #modalDescription { font-size: 1rem; line-height: 1.7; color: var(--text-color-light); margin-bottom: 1.5rem; }
+        #modalLinks { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .modal-link-button { display: inline-flex; align-items: center; gap: 0.5rem; background-color: var(--background-color); border: 1px solid var(--border-color); color: var(--text-color); padding: 0.75rem 1.25rem; border-radius: 50px; text-decoration: none; font-weight: 500; transition: all 0.3s ease; }
+        .modal-link-button:hover { background-color: var(--primary-color); color: white; border-color: var(--primary-color); }
+        .related-content-container { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-color); }
+        .related-content-container h3 { font-size: 1.75rem; font-weight: 700; text-align: center; margin-bottom: 2rem; }
+        .modal-close { position: fixed; top: 20px; right: 20px; color: var(--text-color-light); background-color: var(--card-background); border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; cursor: pointer; transition: all 0.3s ease; z-index: 2001; }
+        .modal-close:hover { transform: rotate(90deg); background-color: var(--accent-color); color: white; }
+        #settings-modal .modal-scroll-container { max-width: 500px; }
+        .settings-content h2 { text-align: center; margin-bottom: 2rem; font-size: 1.75rem; }
+        .setting-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--border-color); }
+        .setting-item label { font-weight: 500; }
+        #language-select { padding: 0.5rem; border-radius: 8px; border: 1px solid var(--border-color); background-color: var(--background-color); color: var(--text-color); }
+        .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--primary-color); }
+        input:checked + .slider:before { transform: translateX(22px); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo" id="homeBtnLogo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs>
+                    <linearGradient id="logoGradientLight"><stop offset="0%" style="stop-color:#2a4b8d;"/><stop offset="100%" style="stop-color:#1e3a6b;" /></linearGradient>
+                    <linearGradient id="logoGradientDark"><stop offset="0%" style="stop-color:#8ab4f8;"/><stop offset="100%" style="stop-color:#5d8bde;" /></linearGradient>
+                </defs><path id="logo-path" fill="url(#logoGradientLight)" d="M50,5 C74.85,5 95,25.15 95,50 C95,74.85 74.85,95 50,95 C35,95 21.7,87.6 13.4,75.8 C18.5,70.1 25.1,65.8 32.5,63.1 C30.6,59.1 29.5,54.7 29.5,50 C29.5,38.68 38.68,29.5 50,29.5 C59.9,29.5 68.2,36.5 69.7,45.8 C76,44.9 81.8,42.4 86.6,38.5 C79.6,20.2 65.5,8.8 50,5 Z M50,40.5 C44.2,40.5 39.5,44.7 39.5,50 C39.5,55.3 44.2,60.5 50,60.5 C55.3,60.5 60,55.8 60,50 C60,44.7 55.3,40.5 50,40.5 Z" /></svg>
+                <span class="logo-text">Muralia</span>
+            </a>
+            
+            <nav class="main-nav">
+                <button class="nav-button active" id="homeBtn" data-key="homeNav"><i class="fas fa-home"></i><span data-key="homeNavText">Inicio</span></button>
+                <button class="nav-button" id="aboutBtn" data-key="aboutNav"><i class="fas fa-info-circle"></i><span data-key="aboutNavText">Acerca de</span></button>
+            </nav>
+
+            <div class="header-actions">
+                <form class="search-form" id="searchForm">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Busca inspiración..." data-key="searchPlaceholder" required>
+                </form>
+                <button id="settingsBtn" title="Configuración" data-key="settingsNav"><i class="fas fa-cog"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="image-grid"></div>
+        <div id="load-more-container">
+            <button id="loadMoreBtn" data-key="loadMore">Cargar más</button>
+        </div>
+        <div class="loader-container" id="loader">
+            <div class="loader"></div>
+        </div>
+        <div id="message-container"></div>
+    </main>
+
+    <div id="about-section" class="container">
+        <div class="about-hero">
+            <h1 data-key="aboutTitle">✨ Acerca de Muralia</h1>
+            <p data-key="aboutSubtitle">Tu puerta de entrada al conocimiento visual libre del mundo, impulsado por Wikimedia Chile.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-unlock-alt"></i></div>
+                <h3 data-key="feature1Title">Contenido Abierto</h3>
+                <p data-key="feature1Text">Todas las imágenes provienen de Wikimedia Commons, un repositorio de millones de archivos multimedia de uso libre para cualquiera, en cualquier lugar.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-lightbulb"></i></div>
+                <h3 data-key="feature2Title">Inspiración Ilimitada</h3>
+                <p data-key="feature2Text">Ya seas diseñador, estudiante o un explorador curioso, encuentra la chispa visual perfecta para tus proyectos e ideas.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-users"></i></div>
+                <h3 data-key="feature3Title">Proyecto Comunitario</h3>
+                <p data-key="feature3Text">Muralia es una iniciativa de Wikimedia Chile, una organización sin fines de lucro dedicada a promover el conocimiento libre en Chile y el mundo.</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-logo">
+                <img src="/wikiemdia foundation logo.webp" alt="Wikimedia Foundation Logo">
+                 <img src="/wikidata logo.png" alt="Wikidata Logo" style="height: 22px;">
+            </div>
+            <p class="footer-text" data-key="footerP1">Desarrollado con datos de <a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Wikidata</a>, un proyecto de la <a href="https://wikimediafoundation.org/" target="_blank" rel="noopener noreferrer">Fundación Wikimedia</a>.</p>
+            <p class="footer-text" id="footer-copyright-text" data-key="footerP2"></p>
+        </div>
+    </footer>
+
+    <div class="modal" id="imageModal">
+        <span class="modal-close" id="modalClose">&times;</span>
+        <div class="modal-scroll-container">
+            <div class="modal-content">
+                <div class="modal-main-image-container">
+                    <img src="" alt="" id="modalImage">
+                </div>
+                <div class="modal-info-panel">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDescription"></p>
+                    <div id="modalLinks"></div>
+                </div>
+                <div class="related-content-container">
+                    <h3 data-key="relatedTitle">Más para explorar</h3>
+                    <div id="related-images-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="settings-modal">
+        <span class="modal-close" id="settingsModalClose">&times;</span>
+        <div class="modal-scroll-container">
+            <div class="modal-content settings-content">
+                <h2 data-key="settingsTitle">Configuración</h2>
+                <div class="setting-item">
+                    <label for="language-select" data-key="languageLabel">Idioma</label>
+                    <select id="language-select"></select>
+                </div>
+                <div class="setting-item">
+                    <label data-key="darkModeLabel">Modo Oscuro</label>
+                    <div class="dark-mode-toggle">
+                        <label class="switch">
+                            <input type="checkbox" id="darkModeToggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const WIKIMEDIA_API_URL = "https://commons.wikimedia.org/w/api.php";
+
+            // State variables for infinite scroll
+            let currentQuery = null;
+            let queryType = 'latest'; // 'latest' or 'search'
+            let continueData = {}; // Stores continuation data for API calls
+            let isFetching = false;
+            let noMoreResults = false;
+
+            // DOM Elements
+            const searchForm = document.getElementById('searchForm');
+            const searchInput = document.getElementById('searchInput');
+            const imageGrid = document.getElementById('image-grid');
+            const loader = document.getElementById('loader');
+            const messageContainer = document.getElementById('message-container');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const homeBtn = document.getElementById('homeBtn');
+            const homeBtnLogo = document.getElementById('homeBtnLogo');
+            const aboutBtn = document.getElementById('aboutBtn');
+            const settingsBtn = document.getElementById('settingsBtn');
+            const mainContent = document.querySelector('main');
+            const aboutSection = document.getElementById('about-section');
+            const logoPath = document.getElementById('logo-path');
+            const navButtons = document.querySelectorAll('.nav-button');
+            const relatedImagesGrid = document.getElementById('related-images-grid');
+            const imageModal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+            const modalLinks = document.getElementById('modalLinks');
+            const modalClose = document.getElementById('modalClose');
+            const modalScrollContainer = document.querySelector('#imageModal .modal-scroll-container');
+            const settingsModal = document.getElementById('settings-modal');
+            const settingsModalClose = document.getElementById('settingsModalClose');
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const languageSelect = document.getElementById('language-select');
+
+            // Translations
+            const translations = {
+                es: { loadMore: "Cargar más", homeNavText: "Inicio", aboutNavText: "Acerca de", searchPlaceholder: "Busca inspiración...", aboutTitle: "✨ Acerca de Muralia", aboutSubtitle: "Tu puerta de entrada al conocimiento visual libre del mundo, impulsado por Wikimedia Chile.", feature1Title: "Contenido Abierto", feature1Text: "Todas las imágenes provienen de Wikimedia Commons, un repositorio de millones de archivos multimedia de uso libre para cualquiera, en cualquier lugar.", feature2Title: "Inspiración Ilimitada", feature2Text: "Ya seas diseñador, estudiante o un explorador curioso, encuentra la chispa visual perfecta para tus proyectos e ideas.", feature3Title: "Proyecto Comunitario", feature3Text: "Muralia es una iniciativa de Wikimedia Chile, una organización sin fines de lucro dedicada a promover el conocimiento libre en Chile y el mundo.", footerP1: "Desarrollado con datos de <a href='https://www.wikidata.org/' target='_blank' rel='noopener noreferrer'>Wikidata</a>, un proyecto de la <a href='https://wikimediafoundation.org/' target='_blank' rel='noopener noreferrer'>Fundación Wikimedia</a>.", footerP2: `© ${new Date().getFullYear()} Wikimedia Chile. Contenido disponible bajo licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.`, relatedTitle: "Más para explorar", settingsTitle: "Configuración", languageLabel: "Idioma", darkModeLabel: "Modo Oscuro", noResults: "No encontramos imágenes. ¡Prueba con otro término!", searchError: "Oops. Hubo un problema al buscar. Inténtalo de nuevo.", latestError: "No pudimos cargar las imágenes más recientes." },
+                en: { loadMore: "Load More", homeNavText: "Home", aboutNavText: "About", searchPlaceholder: "Search for inspiration...", aboutTitle: "✨ About Muralia", aboutSubtitle: "Your gateway to the world's free visual knowledge, powered by Wikimedia Chile.", feature1Title: "Open Content", feature1Text: "All images come from Wikimedia Commons, a repository of millions of free-to-use media files for anyone, anywhere.", feature2Title: "Limitless Inspiration", feature2Text: "Whether you're a designer, student, or curious explorer, find the perfect visual spark for your projects and ideas.", feature3Title: "Community Project", feature3Text: "Muralia is an initiative of Wikimedia Chile, a non-profit organization dedicated to promoting free knowledge in Chile and the world.", footerP1: "Developed with data from <a href='https://www.wikidata.org/' target='_blank' rel='noopener noreferrer'>Wikidata</a>, a project of the <a href='https://wikimediafoundation.org/' target='_blank' rel='noopener noreferrer'>Wikimedia Foundation</a>.", footerP2: `© ${new Date().getFullYear()} Wikimedia Chile. Content available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> license.`, relatedTitle: "More to explore", settingsTitle: "Settings", languageLabel: "Language", darkModeLabel: "Dark Mode", noResults: "We couldn't find any images. Try another term!", searchError: "Oops. There was a problem searching. Please try again.", latestError: "Could not load the latest images." },
+                it: { loadMore: "Carica altro", homeNavText: "Home", aboutNavText: "Chi siamo", searchPlaceholder: "Cerca ispirazione...", aboutTitle: "✨ Riguardo a Muralia", aboutSubtitle: "La tua porta d'accesso alla conoscenza visiva libera del mondo, con il supporto di Wikimedia Chile.", feature1Title: "Contenuto Aperto", feature1Text: "Tutte le immagini provengono da Wikimedia Commons, un archivio di milioni di file multimediali liberamente utilizzabili da chiunque, ovunque.", feature2Title: "Ispirazione Illimitata", feature2Text: "Che tu sia un designer, uno studente o un esploratore curioso, trova la scintilla visiva perfetta per i tuoi progetti e le tue idee.", feature3Title: "Progetto Comunitario", feature3Text: "Muralia è un'iniziativa di Wikimedia Chile, un'organizzazione no-profit dedicata alla promozione della conoscenza libera in Cile e nel mondo.", footerP1: "Sviluppato con dati da <a href='https://www.wikidata.org/' target='_blank' rel='noopener noreferrer'>Wikidata</a>, un progetto della <a href='https://wikimediafoundation.org/' target='_blank' rel='noopener noreferrer'>Fondazione Wikimedia</a>.", footerP2: `© ${new Date().getFullYear()} Wikimedia Chile. Contenuto disponibile con licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.`, relatedTitle: "Altro da esplorare", settingsTitle: "Impostazioni", languageLabel: "Lingua", darkModeLabel: "Modalità scura", noResults: "Non abbiamo trovato nessuna immagine. Prova con un altro termine!", searchError: "Oops. Si è verificato un problema durante la ricerca. Riprova.", latestError: "Impossibile caricare le immagini più recenti." },
+                ja: { loadMore: "もっと読み込む", homeNavText: "ホーム", aboutNavText: "概要", searchPlaceholder: "インスピレーションを検索...", aboutTitle: "✨ Muraliaについて", aboutSubtitle: "Wikimedia Chileが提供する、世界の自由なビジュアル知識へのゲートウェイ。", feature1Title: "オープンコンテンツ", feature1Text: "すべての画像は、誰でもどこでも自由に使用できる数百万のメディアファイルのリポジトリであるWikimedia Commonsからのものです。", feature2Title: "無限のインスピレーション", feature2Text: "デザイナー、学生、好奇心旺盛な探検家であれ、あなたのプロジェクトやアイデアに最適な視覚的なひらめきを見つけてください。", feature3Title: "コミュニティプロジェクト", feature3Text: "Muraliaは、チリおよび世界中で自由な知識の普及に取り組む非営利団体であるWikimedia Chileのイニシアチブです。", footerP1: "<a href='https://www.wikidata.org/' target='_blank' rel='noopener noreferrer'>Wikidata</a>（<a href='https://wikimediafoundation.org/' target='_blank' rel='noopener noreferrer'>Wikimedia Foundation</a>のプロジェクト）のデータを使用して開発されました。", footerP2: `© ${new Date().getFullYear()} Wikimedia Chile. コンテンツは<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>ライセンスで利用可能です。`, relatedTitle: "もっと探す", settingsTitle: "設定", languageLabel: "言語", darkModeLabel: "ダークモード", noResults: "画像が見つかりませんでした。別の用語で試してください！", searchError: "おっと。検索中に問題が発生しました。もう一度お試しください。", latestError: "最新の画像を読み込めませんでした。" },
+                pt: { loadMore: "Carregar Mais", homeNavText: "Início", aboutNavText: "Sobre", searchPlaceholder: "Procure por inspiração...", aboutTitle: "✨ Sobre a Muralia", aboutSubtitle: "Sua porta de entrada para o conhecimento visual livre do mundo, desenvolvido pela Wikimedia Chile.", feature1Title: "Conteúdo Aberto", feature1Text: "Todas as imagens vêm do Wikimedia Commons, um repositório de milhões de arquivos de mídia de uso livre para qualquer pessoa, em qualquer lugar.", feature2Title: "Inspiração Ilimitada", feature2Text: "Seja você um designer, estudante ou um explorador curioso, encontre a centelha visual perfeita para seus projetos e ideias.", feature3Title: "Projeto Comunitário", feature3Text: "Muralia é uma iniciativa da Wikimedia Chile, uma organização sem fins lucrativos dedicada a promover o conhecimento livre no Chile e no mundo.", footerP1: "Desenvolvido com dados do <a href='https://www.wikidata.org/' target='_blank' rel='noopener noreferrer'>Wikidata</a>, um projeto da <a href='https://wikimediafoundation.org/' target='_blank' rel='noopener noreferrer'>Fundação Wikimedia</a>.", footerP2: `© ${new Date().getFullYear()} Wikimedia Chile. Conteúdo disponível sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.`, relatedTitle: "Mais para explorar", settingsTitle: "Configurações", languageLabel: "Idioma", darkModeLabel: "Modo Escuro", noResults: "Não encontramos nenhuma imagem. Tente outro termo!", searchError: "Opa. Houve um problema na busca. Por favor, tente novamente.", latestError: "Não foi possível carregar as imagens mais recentes." },
+                fr: { loadMore: "Charger plus", homeNavText: "Accueil", aboutNavText: "À propos", searchPlaceholder: "Rechercher l'inspiration...", aboutTitle: "✨ À propos de Muralia", aboutSubtitle: "Votre porte d'entrée vers la connaissance visuelle libre du monde, proposée par Wikimedia Chile.", feature1Title: "Contenu Ouvert", feature1Text: "Toutes les images proviennent de Wikimedia Commons, un référentiel de millions de fichiers multimédias librement utilisables par tous, partout.", feature2Title: "Inspiration Illimitée", feature2Text: "Que vous soyez designer, étudiant ou explorateur curieux, trouvez l'étincelle visuelle parfaite pour vos projets et idées.", feature3Title: "Projet Communautaire", feature3Text: "Muralia est une initiative de Wikimedia Chile, une organisation à but non lucratif dédiée à la promotion du savoir libre au Chili et dans le monde.", footerP1: "Développé avec les données de <a href='https://www.wikidata.org/' target='_blank' rel='noopener noreferrer'>Wikidata</a>, un projet de la <a href='https://wikimediafoundation.org/' target='_blank' rel='noopener noreferrer'>Fondation Wikimedia</a>.", footerP2: `© ${new Date().getFullYear()} Wikimedia Chile. Contenu disponible sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.`, relatedTitle: "Plus à explorer", settingsTitle: "Paramètres", languageLabel: "Langue", darkModeLabel: "Mode Sombre", noResults: "Nous n'avons trouvé aucune image. Essayez un autre terme !", searchError: "Oups. Un problème est survenu lors de la recherche. Veuillez réessayer.", latestError: "Impossible de charger les dernières images." },
+                de: { loadMore: "Mehr laden", homeNavText: "Start", aboutNavText: "Über", searchPlaceholder: "Suche nach Inspiration...", aboutTitle: "✨ Über Muralia", aboutSubtitle: "Ihr Tor zum freien visuellen Wissen der Welt, unterstützt von Wikimedia Chile.", feature1Title: "Offener Inhalt", feature1Text: "Alle Bilder stammen aus Wikimedia Commons, einem Repositorium mit Millionen von frei nutzbaren Mediendateien für jedermann und überall.", feature2Title: "Unbegrenzte Inspiration", feature2Text: "Ob Sie Designer, Student oder neugieriger Entdecker sind, finden Sie den perfekten visuellen Funken für Ihre Projekte und Ideen.", feature3Title: "Gemeinschaftsprojekt", feature3Text: "Muralia ist eine Initiative von Wikimedia Chile, einer gemeinnützigen Organisation, die sich der Förderung von freiem Wissen in Chile und der Welt widmet.", footerP1: "Entwickelt mit Daten von <a href='https://www.wikidata.org/' target='_blank' rel='noopener noreferrer'>Wikidata</a>, einem Projekt der <a href='https://wikimediafoundation.org/' target='_blank' rel='noopener noreferrer'>Wikimedia Foundation</a>.", footerP2: `© ${new Date().getFullYear()} Wikimedia Chile. Inhalte verfügbar unter der Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.`, relatedTitle: "Mehr zu entdecken", settingsTitle: "Einstellungen", languageLabel: "Sprache", darkModeLabel: "Dunkelmodus", noResults: "Wir konnten keine Bilder finden. Versuchen Sie es mit einem anderen Begriff!", searchError: "Hoppla. Beim Suchen ist ein Problem aufgetreten. Bitte versuchen Sie es erneut.", latestError: "Die neuesten Bilder konnten nicht geladen werden." }
+            };
+            
+            // --- CORE FUNCTIONS ---
+            const sanitizeInput = (str) => {
+                const temp = document.createElement('div');
+                temp.textContent = str;
+                return temp.innerHTML;
+            };
+
+            const showLoader = (show) => { loader.style.display = show ? 'block' : 'none'; };
+            const showMessage = (messageKey) => {
+                imageGrid.innerHTML = '';
+                const lang = localStorage.getItem('language') || 'es';
+                messageContainer.textContent = translations[lang][messageKey] || messageKey;
+                messageContainer.style.display = messageKey ? 'block' : 'none';
+                loadMoreBtn.style.display = 'none';
+            };
+            
+            const fetchImagesAPI = async () => {
+                if (isFetching || noMoreResults) return;
+                isFetching = true;
+                showLoader(true);
+                loadMoreBtn.style.display = 'none';
+
+                const PARAMS = new URLSearchParams({ format: 'json', origin: '*' });
+                if (queryType === 'latest') {
+                    PARAMS.set('action', 'query');
+                    PARAMS.set('list', 'recentchanges');
+                    PARAMS.set('rcprop', 'title');
+                    PARAMS.set('rcnamespace', '6');
+                    PARAMS.set('rclimit', '50');
+                    PARAMS.set('rctype', 'new');
+                    PARAMS.set('rcshow', '!redirect');
+                    if (continueData.rccontinue) PARAMS.set('rccontinue', continueData.rccontinue);
+                } else { // search
+                    PARAMS.set('action', 'query');
+                    PARAMS.set('list', 'search');
+                    PARAMS.set('srsearch', currentQuery);
+                    PARAMS.set('srnamespace', '6');
+                    PARAMS.set('srlimit', '50');
+                    if (continueData.sroffset) PARAMS.set('sroffset', continueData.sroffset);
+                }
+
+                try {
+                    const response = await fetch(`${WIKIMEDIA_API_URL}?${PARAMS}`);
+                    const data = await response.json();
+                    
+                    if (data.continue) {
+                        continueData = data.continue;
+                        loadMoreBtn.style.display = 'inline-block';
+                    } else {
+                        noMoreResults = true;
+                        loadMoreBtn.style.display = 'none';
+                    }
+
+                    const results = (queryType === 'latest' ? data.query.recentchanges : data.query.search) || [];
+                    if (results.length === 0 && imageGrid.children.length === 0) {
+                        showMessage("noResults");
+                        return;
+                    }
+                    
+                    const files = results.map(item => item.title);
+                    if (files.length > 0) {
+                        const imageObjects = await fetchImageInfo(files);
+                        displayImages(imageObjects, imageGrid, true);
+                    }
+                } catch (error) {
+                    console.error("API Error:", error);
+                    showMessage(queryType === 'latest' ? 'latestError' : 'searchError');
+                } finally {
+                    isFetching = false;
+                    showLoader(false);
+                }
+            };
+            
+            const fetchImageInfo = async (fileTitlesArray) => {
+                const allImageData = [];
+                const CHUNK_SIZE = 40; 
+                for (let i = 0; i < fileTitlesArray.length; i += CHUNK_SIZE) {
+                    const chunk = fileTitlesArray.slice(i, i + CHUNK_SIZE);
+                    const titles = chunk.join('|');
+                    const PARAMS = new URLSearchParams({ action: "query", format: "json", prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "400", titles, origin: '*' });
+                    try {
+                        const response = await fetch(`${WIKIMEDIA_API_URL}?${PARAMS}`);
+                        const data = await response.json();
+                        if (!data || !data.query || !data.query.pages) { continue; }
+                        const pages = data.query.pages;
+                        const imageData = Object.values(pages).filter(page => page.imageinfo && page.imageinfo[0].thumburl).map(page => ({ url: page.imageinfo[0].thumburl, fullUrl: page.imageinfo[0].url, pageUrl: page.imageinfo[0].descriptionurl, title: page.title.replace('File:', '').split('.')[0].replace(/_/g, ' '), pageTitle: page.title, extmetadata: page.imageinfo[0].extmetadata }));
+                        allImageData.push(...imageData);
+                    } catch (error) { console.error("Error fetching image info chunk:", error); }
+                }
+                return allImageData;
+            };
+
+            const displayImages = (images, container, append = false) => {
+                if (!append) container.innerHTML = '';
+                images.forEach((img, index) => {
+                    const gridItem = document.createElement('div');
+                    gridItem.className = 'grid-item';
+                    gridItem.style.animationDelay = `${index * 30}ms`;
+                    const imageElement = document.createElement('img');
+                    imageElement.src = img.url;
+                    imageElement.alt = img.title;
+                    imageElement.loading = 'lazy';
+                    const overlay = document.createElement('div');
+                    overlay.className = 'grid-item-overlay';
+                    const title = document.createElement('p');
+                    title.className = 'grid-item-title';
+                    title.textContent = img.title;
+                    overlay.appendChild(title);
+                    gridItem.appendChild(imageElement);
+                    gridItem.appendChild(overlay);
+                    gridItem.addEventListener('click', () => {
+                         container === relatedImagesGrid ? updateModalContent(img) : openModal(img);
+                    });
+                    container.appendChild(gridItem);
+                });
+            };
+            
+            const fetchRelatedImages = async (title) => {
+                 relatedImagesGrid.innerHTML = ''; // Clear previous
+                 const loaderDiv = document.createElement('div');
+                 loaderDiv.className = 'loader';
+                 relatedImagesGrid.appendChild(loaderDiv);
+
+                 const searchTitle = title.split(' ').slice(0, 3).join(' ');
+                 const PARAMS = new URLSearchParams({ action: "query", format: "json", list: "search", srsearch: searchTitle, srnamespace: 6, srlimit: 12, origin: '*' });
+                 try {
+                     const response = await fetch(`${WIKIMEDIA_API_URL}?${PARAMS}`);
+                     const data = await response.json();
+                     if(data.query.search.length > 0) {
+                         const files = data.query.search.map(item => item.title);
+                         const imageObjects = await fetchImageInfo(files);
+                         relatedImagesGrid.innerHTML = ''; // Clear loader
+                         displayImages(imageObjects, relatedImagesGrid, false); // Not appending
+                     } else {
+                         relatedImagesGrid.innerHTML = `<p>${translations[localStorage.getItem('language') || 'es'].noResults}</p>`;
+                     }
+                 } catch (error) {
+                     console.error("Error fetching related images:", error);
+                     relatedImagesGrid.innerHTML = `<p>${translations[localStorage.getItem('language') || 'es'].latestError}</p>`;
+                 }
+            };
+            
+            const fetchImageDescription = async (pageTitle) => {
+                modalDescription.textContent = '...';
+                const PARAMS = new URLSearchParams({ action: 'query', format: 'json', prop: 'extracts', exintro: 'true', explaintext: 'true', titles: pageTitle, origin: '*' });
+                try {
+                    const response = await fetch(`${WIKIMEDIA_API_URL}?${PARAMS}`);
+                    const data = await response.json();
+                    if (data && data.query && data.query.pages) {
+                        const pages = data.query.pages;
+                        const pageId = Object.keys(pages)[0];
+                        if (pageId && pages[pageId] && pageId !== '-1') {
+                            modalDescription.textContent = pages[pageId].extract || '...';
+                        } else { modalDescription.textContent = '...'; }
+                    } else { modalDescription.textContent = '...'; }
+                } catch (error) { console.error('Error fetching description', error); modalDescription.textContent = '...'; }
+            };
+            
+            const displayModalLinks = (img) => {
+                modalLinks.innerHTML = '';
+                const commonsLink = document.createElement('a');
+                commonsLink.href = img.pageUrl;
+                commonsLink.target = '_blank';
+                commonsLink.rel = 'noopener noreferrer';
+                commonsLink.className = 'modal-link-button wikimedia';
+                commonsLink.innerHTML = `<i class="fab fa-wikipedia-w"></i> Wikimedia`;
+                modalLinks.appendChild(commonsLink);
+                const wikidataId = img.extmetadata?.wikibase_item?.value;
+                if(wikidataId) {
+                    const wikidataLink = document.createElement('a');
+                    wikidataLink.href = `https://www.wikidata.org/wiki/${wikidataId}`;
+                    wikidataLink.target = '_blank';
+                    wikidataLink.rel = 'noopener noreferrer';
+                    wikidataLink.className = 'modal-link-button wikidata';
+                    wikidataLink.innerHTML = `<i class="fas fa-database"></i> Wikidata`;
+                    modalLinks.appendChild(wikidataLink);
+                }
+            };
+
+            const updateModalContent = (img) => {
+                modalScrollContainer.scrollTop = 0;
+                modalImage.src = '';
+                modalImage.src = img.fullUrl;
+                modalImage.alt = img.title;
+                modalTitle.textContent = img.title;
+                fetchImageDescription(img.pageTitle);
+                displayModalLinks(img);
+                fetchRelatedImages(img.title);
+            };
+
+            const openModal = (img) => { imageModal.classList.add('active'); updateModalContent(img); };
+
+            const resetAndFetch = (type, query = null) => {
+                window.scrollTo(0, 0);
+                imageGrid.innerHTML = '';
+                currentQuery = query;
+                queryType = type;
+                continueData = {};
+                noMoreResults = false;
+                isFetching = false;
+                showMessage('');
+                fetchImagesAPI();
+            };
+            
+            searchForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const query = searchInput.value.trim();
+                if (query) {
+                    mainContent.style.display = 'block';
+                    aboutSection.style.display = 'none';
+                    setActiveNav(homeBtn); // Keep home active during search
+                    resetAndFetch('search', sanitizeInput(query));
+                }
+            });
+
+            const setActiveNav = (activeBtn) => {
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                if(activeBtn) activeBtn.classList.add('active');
+            };
+
+            homeBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                mainContent.style.display = 'block';
+                aboutSection.style.display = 'none';
+                setActiveNav(homeBtn);
+                resetAndFetch('latest');
+            });
+            homeBtnLogo.addEventListener('click', (e) => { e.preventDefault(); homeBtn.click(); });
+            
+            aboutBtn.addEventListener('click', () => {
+                mainContent.style.display = 'none';
+                aboutSection.style.display = 'block';
+                setActiveNav(aboutBtn);
+            });
+            
+            const setTheme = (theme) => {
+                localStorage.setItem('theme', theme);
+                document.body.className = theme === 'dark' ? 'dark-mode' : '';
+                darkModeToggle.checked = theme === 'dark';
+                logoPath.setAttribute('fill', theme === 'dark' ? 'url(#logoGradientDark)' : 'url(#logoGradientLight)');
+            };
+
+            const setLanguage = (lang) => {
+                localStorage.setItem('language', lang);
+                const langTranslations = translations[lang];
+                document.querySelectorAll('[data-key]').forEach(el => {
+                    const key = el.getAttribute('data-key');
+                    if (langTranslations[key]) {
+                        if (el.tagName === 'INPUT') {
+                            el.placeholder = langTranslations[key];
+                        } else if (el.hasAttribute('title')) {
+                            el.title = langTranslations[key];
+                        }
+                        else {
+                            el.innerHTML = langTranslations[key];
+                        }
+                    }
+                });
+                document.documentElement.lang = lang;
+            };
+
+            const populateLanguageSelect = () => {
+                const languages = { es: "Español", en: "English", it: "Italiano", ja: "日本語", pt: "Português", fr: "Français", de: "Deutsch" };
+                Object.keys(languages).forEach(lang => {
+                    const option = document.createElement('option');
+                    option.value = lang;
+                    option.textContent = languages[lang];
+                    languageSelect.appendChild(option);
+                });
+            };
+
+            loadMoreBtn.addEventListener('click', fetchImagesAPI);
+            settingsBtn.addEventListener('click', () => settingsModal.classList.add('active'));
+            settingsModalClose.addEventListener('click', () => settingsModal.classList.remove('active'));
+            settingsModal.addEventListener('click', (e) => { if(e.target === settingsModal) settingsModal.classList.remove('active'); });
+            modalClose.addEventListener('click', () => { imageModal.classList.remove('active'); });
+            imageModal.addEventListener('click', (e) => { if(e.target === imageModal) imageModal.classList.remove('active'); });
+            darkModeToggle.addEventListener('change', (e) => setTheme(e.target.checked ? 'dark' : 'light'));
+            languageSelect.addEventListener('change', (e) => setLanguage(e.target.value));
+
+            // Initial Load
+            populateLanguageSelect();
+            const savedLang = localStorage.getItem('language') || 'es';
+            languageSelect.value = savedLang;
+            setLanguage(savedLang);
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            setTheme(savedTheme);
+            resetAndFetch('latest');
+        });
+    </script>
+</body>
+</html>
+
